@@ -1,0 +1,8 @@
+Fotos opcionales (si no existen, la página muestra un diseño de respaldo):
+
+  hero.jpg     foto del barbero atendiendo (pantalla de inicio, horizontal ~ 800x520)
+  andres.jpg   foto de Andrés Mendoza (cuadrada, ~ 300x300)
+  luis.jpg     foto de Luis Herrera (cuadrada, ~ 300x300)
+  portada.jpg  foto del local para el inicio de sesión del panel (vertical, ~ 900x1200)
+
+Solo copia los archivos con esos nombres en esta carpeta y vuelve a desplegar.

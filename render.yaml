@@ -1,0 +1,42 @@
+# Despliegue con un clic en Render: New + > Blueprint > elige este repositorio.
+# Crea la base de datos PostgreSQL y el servicio web (API + página) ya conectados.
+databases:
+  - name: arte-sin-limites-db
+    databaseName: arte_sin_limites
+    user: asl
+    plan: free
+
+services:
+  - type: web
+    name: arte-sin-limites
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        fromDatabase:
+          name: arte-sin-limites-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      # Contraseña del panel (usuario: carlos). Render te la pide al crear el Blueprint.
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Dirección pública, p. ej. https://arte-sin-limites.onrender.com (para enlaces en los mensajes).
+      - key: BASE_URL
+        sync: false
+      - key: BARBERIA_DIRECCION
+        value: La Sierrita, Barranquilla
+      # Opcionales: WhatsApp real con Twilio. Sin estas tres, los mensajes quedan simulados.
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false

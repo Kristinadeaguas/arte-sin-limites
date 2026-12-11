@@ -1,0 +1,15 @@
+{
+  "name": "arte-sin-limites",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema web de gestión de citas con confirmación por WhatsApp para la barbería Arte Sin Límites",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm --prefix server ci --omit=dev && npm --prefix client ci --include=dev && npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "test": "npm --prefix server test"
+  }
+}
