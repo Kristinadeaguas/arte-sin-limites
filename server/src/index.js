@@ -5,7 +5,7 @@ import express from 'express';
 import { api } from './api.js';
 import { enviarRecordatorios } from './citas.js';
 import { initDb, pool } from './db.js';
-import { whatsappReal } from './whatsapp.js';
+import { proveedorWhatsapp } from './whatsapp.js';
 
 const produccion = process.env.NODE_ENV === 'production';
 if (!process.env.DATABASE_URL) {
@@ -37,7 +37,7 @@ if (fs.existsSync(dist)) {
 const port = Number(process.env.PORT) || 3000;
 await initDb();
 const server = app.listen(port, () => {
-  console.log(`Arte Sin Límites en el puerto ${port} · WhatsApp: ${whatsappReal ? 'Twilio' : 'simulado'}`);
+  console.log(`Arte Sin Límites en el puerto ${port} · WhatsApp: ${proveedorWhatsapp}`);
 });
 
 const timer = setInterval(() => enviarRecordatorios().catch((e) => console.error('recordatorios', e.message)), 10 * 60000);

@@ -5,7 +5,7 @@ import { query } from './db.js';
 import { getDias, getDisponibilidad } from './availability.js';
 import { SELECT_CITA, cancelarPorCodigo, crearCita, editarCita } from './citas.js';
 import { estadisticasSemana } from './stats.js';
-import { whatsappReal } from './whatsapp.js';
+import { whatsappReal, proveedorWhatsapp } from './whatsapp.js';
 import { HttpError, hoyBogota, recorta, validaFecha, validaHora } from './util.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-cambia-esto';
@@ -43,7 +43,7 @@ export const api = Router();
 
 api.get('/health', wrap(async (_req, res) => {
   await query('SELECT 1');
-  res.json({ ok: true, whatsapp: whatsappReal ? 'twilio' : 'simulado' });
+  res.json({ ok: true, whatsapp: proveedorWhatsapp });
 }));
 
 // ---------- Público ----------
